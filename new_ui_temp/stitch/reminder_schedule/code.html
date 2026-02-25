@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HydroSmart - Reminder Schedule</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#218af2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glass-nav {
+            background: rgba(16, 25, 34, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #218af2;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #218af2;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/20">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-hidden">
+<!-- Background Gradient -->
+<div class="fixed inset-0 z-0 bg-gradient-to-br from-blue-50 via-blue-100 to-white dark:from-slate-900 dark:via-slate-800 dark:to-background-dark pointer-events-none"></div>
+<!-- Abstract Shapes for Glassmorphism Depth -->
+<div class="fixed top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] pointer-events-none z-0"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-cyan-400/20 rounded-full blur-[80px] pointer-events-none z-0"></div>
+<!-- Header -->
+<div class="relative z-10 flex items-center justify-between px-4 py-4 pt-6 glass-nav rounded-b-xl mb-4 sticky top-0">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white/50 hover:bg-white/80 dark:bg-slate-800/50 dark:hover:bg-slate-800/80 transition-colors text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold text-slate-800 dark:text-slate-100">Reminder Schedule</h1>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white/50 hover:bg-white/80 dark:bg-slate-800/50 dark:hover:bg-slate-800/80 transition-colors text-primary">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+</div>
+<!-- Main Content -->
+<div class="relative z-10 flex-1 overflow-y-auto px-4 pb-24 space-y-6">
+<!-- Active Days Section -->
+<section>
+<div class="flex items-center justify-between mb-3 px-1">
+<h2 class="text-lg font-bold text-slate-800 dark:text-slate-100">Active Days</h2>
+<span class="text-sm font-medium text-primary cursor-pointer">Edit</span>
+</div>
+<div class="glass-panel rounded-xl p-4">
+<div class="flex justify-between items-center gap-2">
+<!-- Day Item: Active -->
+<button class="flex flex-col items-center justify-center h-12 flex-1 rounded-lg bg-primary text-white shadow-lg shadow-primary/30 transition-transform active:scale-95">
+<span class="text-xs font-semibold">S</span>
+</button>
+<!-- Day Item: Inactive -->
+<button class="flex flex-col items-center justify-center h-12 flex-1 rounded-lg bg-white/40 dark:bg-slate-700/40 text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60 transition-colors">
+<span class="text-xs font-semibold">M</span>
+</button>
+<button class="flex flex-col items-center justify-center h-12 flex-1 rounded-lg bg-white/40 dark:bg-slate-700/40 text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60 transition-colors">
+<span class="text-xs font-semibold">T</span>
+</button>
+<button class="flex flex-col items-center justify-center h-12 flex-1 rounded-lg bg-primary text-white shadow-lg shadow-primary/30 transition-transform active:scale-95">
+<span class="text-xs font-semibold">W</span>
+</button>
+<button class="flex flex-col items-center justify-center h-12 flex-1 rounded-lg bg-white/40 dark:bg-slate-700/40 text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60 transition-colors">
+<span class="text-xs font-semibold">T</span>
+</button>
+<button class="flex flex-col items-center justify-center h-12 flex-1 rounded-lg bg-primary text-white shadow-lg shadow-primary/30 transition-transform active:scale-95">
+<span class="text-xs font-semibold">F</span>
+</button>
+<button class="flex flex-col items-center justify-center h-12 flex-1 rounded-lg bg-white/40 dark:bg-slate-700/40 text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60 transition-colors">
+<span class="text-xs font-semibold">S</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Night Mute Section -->
+<section>
+<div class="glass-card rounded-xl p-4 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-300">
+<span class="material-symbols-outlined">bedtime</span>
+</div>
+<div>
+<h3 class="font-bold text-slate-800 dark:text-slate-100">Night Mute</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Silence notifications during sleep</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-200 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:bg-white checked:border-primary" id="night-mute-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-200/50 dark:bg-slate-700 cursor-pointer border border-transparent peer-checked:bg-primary/50" for="night-mute-toggle"></label>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4 pt-2 border-t border-slate-200/50 dark:border-slate-700/50">
+<div class="flex-1 bg-white/30 dark:bg-slate-800/30 rounded-lg p-3 flex flex-col items-center border border-white/40 dark:border-slate-700/30">
+<span class="text-xs text-slate-500 mb-1">Start</span>
+<span class="text-lg font-bold text-slate-800 dark:text-slate-200">10:00 PM</span>
+</div>
+<div class="text-slate-400">
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+<div class="flex-1 bg-white/30 dark:bg-slate-800/30 rounded-lg p-3 flex flex-col items-center border border-white/40 dark:border-slate-700/30">
+<span class="text-xs text-slate-500 mb-1">End</span>
+<span class="text-lg font-bold text-slate-800 dark:text-slate-200">07:00 AM</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Reminders List -->
+<section>
+<div class="flex items-center justify-between mb-3 px-1">
+<h2 class="text-lg font-bold text-slate-800 dark:text-slate-100">Daily Reminders</h2>
+</div>
+<div class="space-y-3">
+<!-- Reminder Item 1 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between group hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold text-slate-800 dark:text-slate-100">08:00 <span class="text-sm font-medium text-slate-500">AM</span></span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Morning Hydration</span>
+</div>
+</div>
+<div class="relative inline-block w-12 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="peer absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-200 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:bg-white checked:border-primary" type="checkbox"/>
+<div class="block overflow-hidden h-6 rounded-full bg-slate-200/50 dark:bg-slate-700 peer-checked:bg-primary cursor-pointer transition-colors"></div>
+</div>
+</div>
+<!-- Reminder Item 2 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between group hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold text-slate-800 dark:text-slate-100">10:30 <span class="text-sm font-medium text-slate-500">AM</span></span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Mid-morning Sip</span>
+</div>
+</div>
+<div class="relative inline-block w-12 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="peer absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-200 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:bg-white checked:border-primary" type="checkbox"/>
+<div class="block overflow-hidden h-6 rounded-full bg-slate-200/50 dark:bg-slate-700 peer-checked:bg-primary cursor-pointer transition-colors"></div>
+</div>
+</div>
+<!-- Reminder Item 3 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between group hover:border-primary/30 transition-colors opacity-70">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold text-slate-400">01:00 <span class="text-sm font-medium text-slate-400">PM</span></span>
+<span class="text-xs text-slate-400">Lunch Break</span>
+</div>
+</div>
+<div class="relative inline-block w-12 align-middle select-none transition duration-200 ease-in">
+<input class="peer absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-200 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:bg-white checked:border-primary" type="checkbox"/>
+<div class="block overflow-hidden h-6 rounded-full bg-slate-200/50 dark:bg-slate-700 peer-checked:bg-primary cursor-pointer transition-colors"></div>
+</div>
+</div>
+<!-- Reminder Item 4 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between group hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold text-slate-800 dark:text-slate-100">04:00 <span class="text-sm font-medium text-slate-500">PM</span></span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Afternoon Boost</span>
+</div>
+</div>
+<div class="relative inline-block w-12 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="peer absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-200 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:bg-white checked:border-primary" type="checkbox"/>
+<div class="block overflow-hidden h-6 rounded-full bg-slate-200/50 dark:bg-slate-700 peer-checked:bg-primary cursor-pointer transition-colors"></div>
+</div>
+</div>
+</div>
+<!-- Add Button -->
+<button class="w-full mt-4 h-14 rounded-xl bg-primary hover:bg-blue-600 active:bg-blue-700 text-white font-bold flex items-center justify-center gap-2 shadow-xl shadow-primary/25 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">add_circle</span>
+                    Add New Reminder
+                </button>
+</section>
+</div>
+<!-- Bottom Navigation -->
+<div class="relative z-20">
+<div class="glass-nav flex items-center justify-around pb-6 pt-4 px-4">
+<!-- Nav Item: Home -->
+<a class="flex flex-col items-center justify-center gap-1 min-w-[64px]" href="#">
+<span class="material-symbols-outlined text-slate-400 text-[28px]">water_drop</span>
+</a>
+<!-- Nav Item: Stats -->
+<a class="flex flex-col items-center justify-center gap-1 min-w-[64px]" href="#">
+<span class="material-symbols-outlined text-slate-400 text-[28px]">bar_chart</span>
+</a>
+<!-- Nav Item: Schedule (Active) -->
+<a class="flex flex-col items-center justify-center gap-1 min-w-[64px]" href="#">
+<div class="h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[28px] fill-current">calendar_month</span>
+</div>
+</a>
+<!-- Nav Item: Profile -->
+<a class="flex flex-col items-center justify-center gap-1 min-w-[64px]" href="#">
+<span class="material-symbols-outlined text-slate-400 text-[28px]">person</span>
+</a>
+</div>
+</div>
+</div>
+</body></html>

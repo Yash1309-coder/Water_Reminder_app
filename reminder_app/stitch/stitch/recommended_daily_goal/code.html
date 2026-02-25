@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recommended Daily Goal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#13a4ec",
+                "background-light": "#f6f7f8",
+                "background-dark": "#101c22",
+                "surface-dark": "#182830",
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+              backgroundImage: {
+                'wave-pattern': "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2313a4ec' fill-opacity='0.1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E\")"
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display flex flex-col min-h-screen antialiased selection:bg-primary selection:text-white overflow-x-hidden relative">
+<!-- Background Pattern Effect -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+<!-- Top Gradient Glow -->
+<div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[150%] h-[40%] bg-primary/10 blur-[100px] rounded-full"></div>
+<!-- Bottom Wave SVG (static as background-image) -->
+<div class="absolute bottom-0 left-0 right-0 h-1/2 bg-wave-pattern bg-cover bg-no-repeat bg-bottom opacity-50"></div>
+</div>
+<!-- Main Container -->
+<div class="relative z-10 flex flex-col min-h-screen w-full max-w-md mx-auto bg-transparent">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 pt-6">
+<button class="flex items-center justify-center w-10 h-10 rounded-full text-slate-900 dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Daily Goal</h2>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col items-center justify-center px-6 py-8">
+<!-- Water Drop Icon / Visual -->
+<div class="mb-8 relative group">
+<div class="absolute inset-0 bg-primary/30 blur-2xl rounded-full scale-150 opacity-60"></div>
+<div class="relative size-32 bg-gradient-to-br from-[#2cc4ff] to-[#0b7cb8] rounded-full flex items-center justify-center shadow-lg shadow-primary/20 border-4 border-white/10">
+<span class="material-symbols-outlined text-white text-[64px] drop-shadow-md" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+</div>
+<h1 class="text-slate-500 dark:text-slate-400 text-sm font-semibold tracking-wider uppercase mb-2">Your Recommendation</h1>
+<!-- Big Number -->
+<div class="flex items-baseline gap-2 mb-6">
+<span class="text-6xl font-bold text-slate-900 dark:text-white tracking-tighter drop-shadow-sm">2,500</span>
+<span class="text-2xl font-medium text-slate-500 dark:text-slate-400">ml</span>
+</div>
+<!-- Insight Card -->
+<div class="bg-white/50 dark:bg-surface-dark/60 backdrop-blur-sm rounded-xl p-5 border border-slate-200 dark:border-white/5 shadow-sm max-w-xs text-center mb-8">
+<p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+                    Based on your weight <span class="text-primary font-medium">(72kg)</span>, activity level, and local weather <span class="text-primary font-medium">(28°C)</span>, this is your optimal hydration target.
+                </p>
+</div>
+<!-- Manual Adjust Link -->
+<button class="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors text-sm font-medium py-2">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                Adjust goal manually
+            </button>
+</main>
+<!-- Bottom Action Area -->
+<div class="p-6 pb-8 mt-auto w-full">
+<button class="w-full flex items-center justify-center gap-2 h-14 bg-primary hover:bg-primary/90 active:scale-[0.98] transition-all rounded-xl text-white text-lg font-bold shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined">water_bottle</span>
+                Start Hydrating
+            </button>
+<p class="text-center text-xs text-slate-400 dark:text-slate-500 mt-4">
+                You can change this later in settings
+            </p>
+</div>
+</div>
+</body></html>

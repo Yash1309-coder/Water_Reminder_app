@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hydration Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                        "surface-dark": "#18262e",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased overflow-hidden">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-y-auto overflow-x-hidden pb-20">
+<!-- Header -->
+<div class="sticky top-0 z-10 flex items-center bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md p-4 pb-2 justify-between border-b border-slate-200 dark:border-slate-800">
+<div class="text-slate-900 dark:text-slate-100 flex size-12 shrink-0 items-center cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-800 rounded-full justify-center transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Hydration Analytics</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-primary">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+</div>
+</div>
+<!-- Segmented Control -->
+<div class="flex px-4 py-4 w-full">
+<div class="flex h-10 w-full items-center justify-center rounded-lg bg-slate-200 dark:bg-surface-dark p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-[0.25rem] transition-all has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal relative">
+<span class="truncate z-10">Daily</span>
+<input class="invisible absolute w-0 h-0" name="period" type="radio" value="Daily"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-[0.25rem] transition-all has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal relative">
+<span class="truncate z-10">Weekly</span>
+<input checked="" class="invisible absolute w-0 h-0" name="period" type="radio" value="Weekly"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-[0.25rem] transition-all has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal relative">
+<span class="truncate z-10">Monthly</span>
+<input class="invisible absolute w-0 h-0" name="period" type="radio" value="Monthly"/>
+</label>
+</div>
+</div>
+<!-- Main Chart Section -->
+<div class="px-4">
+<h3 class="text-slate-900 dark:text-slate-100 tracking-tight text-xl font-bold leading-tight text-left pb-4">Last 7 Days</h3>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex flex-col gap-1 mb-6">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Average Daily Intake</p>
+<div class="flex items-baseline gap-3">
+<p class="text-slate-900 dark:text-slate-100 tracking-tight text-[32px] font-bold leading-none">2,100 <span class="text-lg text-slate-500 dark:text-slate-400 font-medium">ml</span></p>
+<div class="flex items-center gap-1 bg-green-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-green-500 text-sm font-bold">trending_up</span>
+<p class="text-green-500 text-xs font-bold leading-normal">+12%</p>
+</div>
+</div>
+</div>
+<!-- Bar Chart -->
+<div class="grid grid-cols-7 gap-2 sm:gap-4 items-end h-48 w-full">
+<!-- Bar 1 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full relative h-[40%] bg-primary/20 dark:bg-primary/20 rounded-t-lg group-hover:bg-primary/30 transition-all duration-300">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg" style="height: 0%;"></div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Mon</p>
+</div>
+<!-- Bar 2 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full relative h-[65%] bg-primary rounded-t-lg group-hover:opacity-90 transition-all duration-300"></div>
+<p class="text-slate-900 dark:text-slate-100 text-xs font-bold">Tue</p>
+</div>
+<!-- Bar 3 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full relative h-[45%] bg-primary/40 rounded-t-lg group-hover:bg-primary/50 transition-all duration-300"></div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Wed</p>
+</div>
+<!-- Bar 4 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full relative h-[80%] bg-primary rounded-t-lg group-hover:opacity-90 transition-all duration-300 shadow-[0_0_15px_rgba(19,164,236,0.3)]"></div>
+<p class="text-slate-900 dark:text-slate-100 text-xs font-bold">Thu</p>
+</div>
+<!-- Bar 5 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full relative h-[55%] bg-primary/60 rounded-t-lg group-hover:bg-primary/70 transition-all duration-300"></div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Fri</p>
+</div>
+<!-- Bar 6 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full relative h-[30%] bg-primary/30 rounded-t-lg group-hover:bg-primary/40 transition-all duration-300"></div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Sat</p>
+</div>
+<!-- Bar 7 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full relative h-[70%] bg-primary rounded-t-lg group-hover:opacity-90 transition-all duration-300"></div>
+<p class="text-slate-900 dark:text-slate-100 text-xs font-bold">Sun</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-2 gap-4 px-4 py-6">
+<!-- Metric Card 1 -->
+<div class="bg-white dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg text-primary">
+<span class="material-symbols-outlined text-[24px]">water_drop</span>
+</div>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wide">Total Volume</p>
+<p class="text-slate-900 dark:text-slate-100 text-2xl font-bold mt-1">14.2 L</p>
+</div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-white dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg text-purple-500">
+<span class="material-symbols-outlined text-[24px]">check_circle</span>
+</div>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wide">Completion Avg</p>
+<p class="text-slate-900 dark:text-slate-100 text-2xl font-bold mt-1">87%</p>
+</div>
+</div>
+<!-- Metric Card 3 -->
+<div class="bg-white dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg text-orange-500">
+<span class="material-symbols-outlined text-[24px]">local_fire_department</span>
+</div>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wide">Streak</p>
+<p class="text-slate-900 dark:text-slate-100 text-2xl font-bold mt-1">5 Days</p>
+</div>
+</div>
+<!-- Metric Card 4 -->
+<div class="bg-white dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg text-emerald-500">
+<span class="material-symbols-outlined text-[24px]">monitoring</span>
+</div>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wide">Best Day</p>
+<p class="text-slate-900 dark:text-slate-100 text-2xl font-bold mt-1">Thursday</p>
+</div>
+</div>
+</div>
+<!-- History List Header -->
+<div class="flex items-center justify-between px-4 pb-2">
+<h3 class="text-slate-900 dark:text-slate-100 tracking-tight text-xl font-bold leading-tight">Recent History</h3>
+<button class="text-primary text-sm font-semibold">See All</button>
+</div>
+<!-- History List -->
+<div class="flex flex-col gap-3 px-4 pb-8">
+<div class="flex items-center justify-between p-3 bg-white dark:bg-surface-dark rounded-xl border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-blue-50 dark:bg-slate-800 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">water_full</span>
+</div>
+<div>
+<p class="text-slate-900 dark:text-slate-100 text-sm font-semibold">Water</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">10:45 AM</p>
+</div>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-sm font-bold">250 ml</p>
+</div>
+<div class="flex items-center justify-between p-3 bg-white dark:bg-surface-dark rounded-xl border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-blue-50 dark:bg-slate-800 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">coffee</span>
+</div>
+<div>
+<p class="text-slate-900 dark:text-slate-100 text-sm font-semibold">Coffee</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">08:30 AM</p>
+</div>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-sm font-bold">180 ml</p>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation -->
+<div class="fixed bottom-0 w-full z-50 flex border-t border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-background-dark/95 backdrop-blur-lg px-4 pb-5 pt-3">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500 hover:text-primary dark:hover:text-primary transition-colors" href="#">
+<div class="flex h-6 items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">water_drop</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500 hover:text-primary dark:hover:text-primary transition-colors" href="#">
+<div class="flex h-6 items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">history</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">History</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<div class="flex h-6 items-center justify-center">
+<span class="material-symbols-outlined text-[24px] font-variation-settings-fill">analytics</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Analytics</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500 hover:text-primary dark:hover:text-primary transition-colors" href="#">
+<div class="flex h-6 items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Settings</p>
+</a>
+</div>
+</body></html>

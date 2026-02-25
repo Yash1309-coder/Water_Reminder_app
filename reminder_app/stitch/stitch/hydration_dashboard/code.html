@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hydration Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "primary-content": "#ffffff",
+                        "background-light": "#f0f9ff", 
+                        "background-dark": "#0f172a", 
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                        "secondary-dark": "#334155",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased selection:bg-primary selection:text-white">
+<div class="relative flex min-h-screen w-full flex-col overflow-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="flex items-center justify-between px-6 pt-12 pb-4 bg-transparent z-10">
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Welcome back, Alex</p>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Hydration</h1>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-surface-dark shadow-sm text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Main Content Scroll Area -->
+<main class="flex-1 overflow-y-auto px-6 pb-24 scrollbar-hide">
+<!-- Circular Progress Section -->
+<div class="flex flex-col items-center justify-center py-8">
+<div class="relative w-64 h-64 flex items-center justify-center">
+<!-- Background Circle -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-slate-200 dark:text-secondary-dark opacity-30" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="8"></circle>
+<!-- Progress Circle (65%) -->
+<circle class="text-primary drop-shadow-[0_0_10px_rgba(19,164,236,0.5)] transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-dasharray="283" stroke-dashoffset="99" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<!-- Inner Content -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-1 fill-1">water_drop</span>
+<div class="text-4xl font-bold text-slate-900 dark:text-white">65%</div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">1,300 / 2,000 ml</p>
+</div>
+</div>
+<div class="mt-6 p-4 rounded-xl bg-white dark:bg-surface-dark shadow-sm w-full flex items-center justify-between border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-xl">thumb_up</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Great job!</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">You're on track to hit your goal.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Add Section -->
+<div class="flex flex-col gap-4 mt-2">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white">Quick Add</h2>
+<div class="grid grid-cols-3 gap-3">
+<button class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-surface-dark border border-slate-100 dark:border-slate-800 shadow-sm hover:border-primary/50 hover:bg-primary/5 dark:hover:bg-primary/10 transition-all duration-200 active:scale-95">
+<div class="w-10 h-10 mb-2 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-xl">local_cafe</span>
+</div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-200">200ml</span>
+</button>
+<button class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-surface-dark border border-slate-100 dark:border-slate-800 shadow-sm hover:border-primary/50 hover:bg-primary/5 dark:hover:bg-primary/10 transition-all duration-200 active:scale-95">
+<div class="w-10 h-10 mb-2 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-xl">glass_cup</span>
+</div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-200">300ml</span>
+</button>
+<button class="group flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-surface-dark border border-slate-100 dark:border-slate-800 shadow-sm hover:border-primary/50 hover:bg-primary/5 dark:hover:bg-primary/10 transition-all duration-200 active:scale-95">
+<div class="w-10 h-10 mb-2 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-xl">water_bottle</span>
+</div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-200">500ml</span>
+</button>
+</div>
+<button class="flex items-center justify-center w-full p-4 mt-2 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-primary hover:border-primary dark:hover:border-primary hover:bg-primary/5 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined mr-2">add_circle</span>
+<span class="font-medium">Custom Amount</span>
+</button>
+</div>
+<!-- Recent History -->
+<div class="flex flex-col gap-4 mt-8">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white">Recent Intake</h2>
+<a class="text-sm font-medium text-primary hover:text-primary/80" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-surface-dark shadow-sm border border-slate-50 dark:border-slate-800/50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-slate-700 flex items-center justify-center text-primary dark:text-blue-300">
+<span class="material-symbols-outlined text-lg">water_drop</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Water</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">10:30 AM</p>
+</div>
+</div>
+<span class="text-sm font-bold text-slate-700 dark:text-slate-300">+250ml</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-surface-dark shadow-sm border border-slate-50 dark:border-slate-800/50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-orange-50 dark:bg-slate-700 flex items-center justify-center text-orange-500 dark:text-orange-300">
+<span class="material-symbols-outlined text-lg">coffee</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Coffee</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">08:15 AM</p>
+</div>
+</div>
+<span class="text-sm font-bold text-slate-700 dark:text-slate-300">+300ml</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="absolute bottom-0 left-0 right-0 bg-white dark:bg-surface-dark border-t border-slate-200 dark:border-slate-800 px-6 pb-6 pt-3 z-20">
+<div class="flex justify-between items-end">
+<a class="flex flex-col items-center gap-1 group w-16" href="#">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform fill-1">dashboard</span>
+<span class="text-[10px] font-medium text-primary">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 group w-16 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">calendar_month</span>
+<span class="text-[10px] font-medium">History</span>
+</a>
+<!-- Floating Action Button (Center) -->
+<div class="relative -top-8">
+<button class="flex items-center justify-center w-14 h-14 rounded-full bg-primary text-white shadow-lg shadow-primary/40 hover:bg-primary/90 transition-all active:scale-95 border-4 border-background-light dark:border-background-dark">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 group w-16 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">bar_chart</span>
+<span class="text-[10px] font-medium">Stats</span>
+</a>
+<a class="flex flex-col items-center gap-1 group w-16 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>
